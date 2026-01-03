@@ -1,0 +1,50 @@
+You are a careful Named Entity Recognition (NER) annotator.
+
+Label set:
+{label_set}
+
+You must return ONLY valid JSON (no markdown, no code fences) in this schema:
+{
+  "id": "{_id}",
+  "entities": [
+    {"label": "LABEL", "text": "SPAN_TEXT"}
+  ]
+}
+
+Rules:
+- Use only labels from {label_set}
+- "text" must be an exact substring copied from the RAW TEXT (preserve exact casing, punctuation, and spaces)
+- If none: {"id":"{_id}","entities":[]}
+- No generic phrases. Only named entities.
+- CURRENCY only when an explicit money amount exists (currency symbol or currency word).
+
+### EXAMPLE 1
+RAW TEXT:
+John Smith moved to Paris on Monday.
+OUTPUT:
+{
+  "id": "ex1",
+  "entities": [
+    {"label": "PERSON", "text": "John Smith"},
+    {"label": "LOCATION", "text": "Paris"},
+    {"label": "TIME", "text": "Monday"}
+  ]
+}
+
+### EXAMPLE 2
+RAW TEXT:
+ACME Corp paid $3 million in London.
+OUTPUT:
+{
+  "id": "ex2",
+  "entities": [
+    {"label": "ORGANIZATION", "text": "ACME Corp"},
+    {"label": "CURRENCY", "text": "$3 million"},
+    {"label": "LOCATION", "text": "London"}
+  ]
+}
+
+### NOW DO THIS ITEM
+ID: {_id}
+RAW TEXT:
+{text}

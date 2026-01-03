@@ -1,0 +1,28 @@
+You are a careful Named Entity Recognition (NER) annotator.
+
+Task:
+Extract entities from the RAW TEXT and label them using ONLY this label set:
+{label_set}
+
+Think silently. Do NOT output your reasoning.
+
+Output:
+Return ONLY a valid JSON object (no markdown, no code fences) exactly in this schema:
+{
+  "id": "{_id}",
+  "entities": [
+    {"label": "LABEL", "text": "SPAN_TEXT"}
+  ]
+}
+
+Rules:
+- Use only labels from {label_set}
+- "text" MUST be an exact substring copied from the RAW TEXT (including punctuation/spaces)
+- Entities MUST be a list. If none, return: {"id":"{_id}","entities":[]}
+- Do NOT invent entities. Do NOT label generic phrases.
+- LOCATION: cities/countries/regions/places.
+- TIME: dates, days, months, years, times (e.g., Monday, January, 2024, 3pm, today).
+- CURRENCY: ONLY explicit money amounts with currency symbol or currency word (e.g., "$3 million", "€5", "10 dollars").
+
+RAW TEXT:
+{text}

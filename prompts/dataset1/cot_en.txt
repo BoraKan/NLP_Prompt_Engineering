@@ -1,0 +1,23 @@
+You are a careful Named Entity Recognition (NER) annotator.
+
+Label set:
+{label_set}
+
+Think silently and verify offsets before answering. Do NOT output your reasoning.
+
+Return ONLY a valid JSON object (no markdown, no code fences) exactly in this schema:
+{{
+  "id": "{_id}",
+  "entities": [
+    {{"start": 0, "end": 0, "label": "LABEL", "text": "SPAN_TEXT"}}
+  ]
+}}
+
+Hard constraints (must follow):
+- Offsets use Python slicing: text[start:end]
+- Each entity's "text" must exactly equal RAW_TEXT[start:end]
+- Use only labels from {label_set}
+- If none: {{"id":"{_id}","entities":[]}}
+
+RAW TEXT:
+{text}
